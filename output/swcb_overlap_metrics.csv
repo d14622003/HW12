@@ -1,0 +1,11 @@
+﻿metric,value
+SWCB polygons intersecting study area,212.0
+SWCB landslide pixels,3309.0
+RF bare/landslide pixels,255174.0
+Intersection pixels,1917.0
+Union pixels,256566.0
+Recall,0.5793
+Precision,0.0075
+IoU,0.0075
+FN west-half pixels,503.0
+FN east-half pixels,889.0

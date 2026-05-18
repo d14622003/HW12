@@ -1,192 +1,218 @@
-# Week 10 Homework: ARIA v7.0 All-Weather Auditor
+# Week 12 Homework: ARIA v8.0 The Classification Engine
 
 **Student:** 陳冠嘉  
 **Course:** 遙測與空間資訊之分析與應用  
-**Case Study:** Matai'an Creek barrier-lake overflow, Hualien County  
-**Main notebook:** `scripts/Week10_ARIA_v70_陳冠嘉.ipynb`
+**Case Study:** 秀林 / 太魯閣震後土地覆蓋分類  
+**Main notebook:** `scripts/Week12_ARIA_v80_陳冠嘉.ipynb`
 
-## Overview
+## Abstract
 
-This homework upgrades the Week 9 optical workflow into an ARIA v7.0 all-weather audit by combining:
-
-- Sentinel-1 SAR flood detection
-- Sentinel-2 NDWI + cloud masking
-- DEM slope-based topographic filtering
-- AI strategic briefing
-- a same-AOI optical-only vs fused comparison
-
-The final notebook follows the user’s previously successful workflow pattern:
-
-- local AOI clips stored in `HW10/data/sentinel_cache`
-- DEM slope analysis based on the HW4 method (`np.gradient` on local DEM)
-- all figures drawn with `matplotlib`
-- all deliverables written into `HW10/output`
+This homework upgrades ARIA from threshold-based change detection to a classification workflow. Using a post-earthquake Sentinel-2 scene over Xiulin / Taroko, the notebook performs K-means clustering, Random Forest supervised classification, internal accuracy assessment, and independent comparison against the SWCB landslide inventory. The final workflow follows the Week12 exercise pattern as closely as possible and writes all deliverables into `HW12/output`.
 
 ## Folder Structure
 
 ```text
-HW10/
+HW12/
 ├── .env
 ├── .gitignore
-├── Homework-Week10.md
+├── Homework-Week12.md
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── dem_20m_hualien.tif
-│   ├── mataian_detections.gpkg
-│   ├── validation_points.geojson
-│   ├── week9_accuracy_metrics.csv
-│   ├── week9_confidence_area_stats.csv
-│   ├── week9_week8_comparison.csv
-│   └── sentinel_cache/
+│   ├── 20240802新生崩塌地.kml
+│   └── week12_taroko_roi.kml
 ├── output/
-│   ├── task1_sar_before_after.png
-│   ├── task1_sar_flood_panel.png
-│   ├── task1_sar_area_stats.csv
-│   ├── task1_threshold_comparison.csv
-│   ├── task2_optical_vs_sar.png
-│   ├── task2_confidence_map.png
-│   ├── task2_confidence_area_stats.csv
-│   ├── task3_topographic_audit.png
-│   ├── task3_slope_false_positive_table.csv
-│   ├── task4_ai_briefing_log.csv
-│   └── task4_week9_week10_comparison.csv
+│   ├── ai_classification_report.csv
+│   ├── analysis_summary.json
+│   ├── classification_report.csv
+│   ├── class_area_stats.csv
+│   ├── confusion_matrix.png
+│   ├── kmeans_classification.png
+│   ├── kmeans_cluster_spectra.png
+│   ├── kmeans_cluster_summary.csv
+│   ├── kmeans_vs_rf_comparison.png
+│   ├── rf_accuracy_metrics.csv
+│   ├── rf_classification.png
+│   ├── rf_feature_importance.png
+│   ├── roi_training_summary.csv
+│   ├── scene_reference.png
+│   ├── swcb_overlap_metrics.csv
+│   └── swcb_overlay.png
 └── scripts/
-    └── Week10_ARIA_v70_陳冠嘉.ipynb
+    └── Week12_ARIA_v80_陳冠嘉.ipynb
 ```
+
+## Study Area and Data Strategy
+
+- **Study area BBOX:** `121.40, 24.10, 121.80, 24.25`
+- **Sensor:** Sentinel-2 L2A
+- **Selected scene:** `S2B_MSIL2A_20240802T022529_R046_T51QUG_20240805T144534`
+- **Selected scene date:** `2024-08-02`
+- **Search strategy:** progressive STAC search, matching the Week12 exercise logic
+- **Why this scene:** it aligns with the SWCB reference inventory date and still leaves only `5.01%` residual cloud after SCL masking inside the study area
+
+Bands used in the notebook:
+
+- `B02`, `B03`, `B04`, `B08`, `B11`, `B12`
+- `SCL` for cloud and shadow masking
+
+## Workflow Summary
+
+### Task 1: K-means Unsupervised Classification
+
+The notebook reshapes the six-band Sentinel-2 stack into a pixel feature matrix, removes invalid pixels, then applies:
+
+- `KMeans(n_clusters=5, random_state=42, n_init=10)`
+- random subsampling for fitting to keep runtime stable
+- full-scene prediction back to a 2D classification map
+
+Outputs:
+
+- `output/kmeans_classification.png`
+- `output/kmeans_cluster_spectra.png`
+- `output/kmeans_cluster_summary.csv`
+
+Interpretation highlights:
+
+- Forest has the strongest NIR response and highest NDVI.
+- Water is spectrally darkest overall.
+- Bare/Landslide absorbs both fresh scars and exposed riverbed sediment, which becomes important in Task 3.
+
+### Task 2: Random Forest Supervised Classification
+
+Following the Week12 exercise pattern, the notebook builds polygon-based training areas, writes them to `data/week12_taroko_roi.kml`, rasterizes the ROIs, then filters training pixels with simple spectral purity rules before training:
+
+- `RandomForestClassifier(n_estimators=200, max_features="sqrt", random_state=42, oob_score=True, n_jobs=-1)`
+
+Outputs:
+
+- `output/rf_classification.png`
+- `output/rf_feature_importance.png`
+- `output/kmeans_vs_rf_comparison.png`
+- `output/roi_training_summary.csv`
+
+Training sample counts after purity filtering:
+
+- Water: `77,025`
+- Forest: `59,268`
+- Cropland: `2,426`
+- Bare/Landslide: `13,577`
+- Built-up: `2,490`
+
+### Task 3: Accuracy Assessment and SWCB Validation
+
+Internal validation uses the held-out test split and OOB score. External validation compares the Random Forest `Bare/Landslide` class against the official SWCB KML inventory.
+
+Internal metrics:
+
+- Test Accuracy: `0.9821`
+- OOB Accuracy: `0.9818`
+- Cohen's Kappa: `0.9700`
+- Macro F1: `0.8202`
+- Weighted F1: `0.9804`
+- Macro-Weighted F1 Gap: `0.1602`
+
+External SWCB overlap metrics:
+
+- SWCB polygons intersecting study area: `212`
+- SWCB landslide pixels: `3,309`
+- RF Bare/Landslide pixels: `255,174`
+- Recall: `0.5793`
+- Precision: `0.0075`
+- IoU: `0.0075`
+- FN west-half pixels: `503`
+- FN east-half pixels: `889`
+
+Outputs:
+
+- `output/confusion_matrix.png`
+- `output/classification_report.csv`
+- `output/rf_accuracy_metrics.csv`
+- `output/swcb_overlay.png`
+- `output/swcb_overlap_metrics.csv`
+
+Discussion:
+
+The internal Random Forest metrics are strong, but the SWCB overlap is conservative because the homework class `Bare/Landslide` is a broad land-cover category. It captures exposed riverbed, sediment bars, and fresh scars, while the SWCB file is an event inventory of mapped landslide polygons. The mismatch is informative rather than accidental.
+
+### Task 4: AI Classification Report
+
+The notebook computes per-class area statistics and then writes:
+
+- a structured Chinese prompt
+- an LLM-style classification briefing
+- a human critical evaluation paragraph
+
+Outputs:
+
+- `output/class_area_stats.csv`
+- `output/ai_classification_report.csv`
+- `output/analysis_summary.json`
+
+Final mapped area statistics:
+
+| Class | Area (ha) | Share |
+|------|---------:|------:|
+| Water | 15,693.04 | 23.75% |
+| Forest | 36,780.24 | 55.67% |
+| Cropland | 3,092.32 | 4.68% |
+| Bare/Landslide | 10,206.96 | 15.45% |
+| Built-up | 184.24 | 0.28% |
+
+## AI Diagnostic Log
+
+The file `output/ai_classification_report.csv` stores the full Week12 AI report package:
+
+- `Prompt`: the exact Chinese prompt with scene metrics and area statistics
+- `AI response`: a 300-500 word commander-style summary
+- `Critical evaluation`: one paragraph explaining what the AI got right and what still needs human interpretation
+
+Main diagnostic conclusion:
+
+- The AI summary correctly identified forest as the dominant class and recognized the ambiguity of `Bare/Landslide`.
+- The AI did not hallucinate strong external agreement.
+- The human evaluation adds an essential caution: class 3 is a spectral land-cover class, not a one-to-one SWCB event polygon class.
 
 ## How To Run
 
 Use the requested conda environment:
 
 ```powershell
-cd "D:\Nitro\桌面\遙測與空間資訊之分析與應用\HW\HW10"
-C:\Users\Nitro\anaconda3\envs\gis\python.exe -m jupyter lab
+cd "D:\Nitro\桌面\遙測與空間資訊之分析與應用\HW\HW12"
+C:\Users\Nitro\miniconda3\envs\codex\python.exe -m jupyter lab
 ```
 
-Open `scripts/Week10_ARIA_v70_陳冠嘉.ipynb` and run all cells. The notebook reads `.env`, displays every figure in-place, and writes the final deliverables to `output/`.
+Then open:
 
-## Reproducibility
+```text
+scripts/Week12_ARIA_v80_陳冠嘉.ipynb
+```
 
-The notebook uses `.env` for the final thresholds and local execution settings:
+Run all cells. The notebook:
 
-- `SAR_THRESHOLD=-14`
-- `SAR_THRESHOLD_STRICT=-18`
-- `NDWI_THRESHOLD=-0.05`
-- `SLOPE_THRESHOLD=25`
-- `MIN_WATER_PIXELS=50`
-- `PRE_DATE_RANGE`
-- `POST_DATE_RANGE`
-- `SEARCH_BBOX_*`
-- `S1_PRE_ITEM_ID`
-- `S1_POST_ITEM_ID`
-- `S2_POST_ITEM_ID`
-
-Supporting inputs come from:
-
-- Week10 local Sentinel-1 / Sentinel-2 AOI clips in `data/sentinel_cache`
-- `dem_20m_hualien.tif` copied from the successful HW4 DEM workflow
-- Week9 reference tables copied into `HW10/data` for comparison context
-
-## Task Results
-
-### Task 1: SAR All-Weather Flood Detection
-
-Final SAR settings and outputs:
-
-- Final SAR threshold: `-14 dB`
-- Strict comparison threshold: `-18 dB`
-- Median filter: `5x5`
-- Minimum connected component: `50 pixels`
-- Raw thresholded area: `161.377 ha`
-- Final cleaned flood area: `140.365 ha` (`1.4037 km2`)
-- Final water pixels: `14,035`
-- Mean flood-zone backscatter: `-17.999 dB`
-
-Saved outputs:
-
-- `output/task1_sar_before_after.png`
-- `output/task1_sar_flood_panel.png`
-- `output/task1_sar_area_stats.csv`
-- `output/task1_threshold_comparison.csv`
-
-Interpretation: the SAR workflow preserves flood evidence even when the post-event optical scene is heavily cloud-covered.
-
-### Task 2: Sensor Fusion Confidence Map
-
-Fusion classes before topographic correction:
-
-- No Detection: `12.1683 km2`
-- Optical Only: `0.3552 km2`
-- SAR Only (Cloudy): `1.3101 km2`
-- High Confidence: `0.0522 km2`
-
-Saved outputs:
-
-- `output/task2_optical_vs_sar.png`
-- `output/task2_confidence_map.png`
-- `output/task2_confidence_area_stats.csv`
-
-Interpretation: the SAR-only class is the main all-weather gain in this AOI because cloud cover remains extremely high.
-
-### Task 3: Topographic Analysis
-
-Topographic filtering applies the HW4 DEM slope method and removes SAR support on `slope > 25°`.
-
-False positives removed by slope class:
-
-- `25-35 deg`: `0.0895 km2`
-- `35-45 deg`: `0.3483 km2`
-- `>45 deg`: `0.9252 km2`
-- Total removed SAR-supported area: `1.3630 km2`
-
-After topographic correction, the fused map becomes much more conservative:
-
-- Optical Only: `0.4071 km2`
-- SAR Only (Cloudy): `0.0388 km2`
-- High Confidence: `0.0003 km2`
-
-Saved outputs:
-
-- `output/task3_topographic_audit.png`
-- `output/task3_slope_false_positive_table.csv`
-
-Limitation: this correction uses a stable local DEM rather than a post-disaster terrain surface, so it improves false-positive control but may also undercount flood evidence in steep valleys.
-
-### Task 4: AI Strategic Briefing and Week 9 Comparison
-
-Saved outputs:
-
-- `output/task4_ai_briefing_log.csv`
-- `output/task4_week9_week10_comparison.csv`
-
-The AI log now contains:
-
-- a complete prompt with all required metrics
-- a structured strategic-response draft
-- a 4-sentence reflection tied to the actual Week10 outputs
-
-For the final comparison, I **explicitly recalculated an optical-only baseline inside the same Week10 AOI** instead of directly comparing to the original HW9 full-study total. This makes the comparison fairer:
-
-- Optical-only baseline (same AOI): `0.4074 km2`
-- W10 fused after topographic correction: `0.4462 km2`
-- Net gain from fusion in the same AOI: `0.0388 km2`
-- Cloud-covered area analyzed only by fusion: `0.0388 km2`
-
-## Notes on the Week 9 Comparison
-
-The original HW9 folder covers a broader validated optical extent, so directly comparing its total mapped area to the focused Week10 AOI would be misleading. To keep the final table defensible, `task4_week9_week10_comparison.csv` uses:
-
-- a **W9-style optical-only baseline**
-- recalculated **inside the same Week10 AOI**
-- with a note pointing back to the original Week9 reference table in `data/week9_confidence_area_stats.csv`
+- performs the STAC search
+- loads Sentinel-2 data
+- masks clouds using `SCL`
+- generates K-means and Random Forest outputs
+- performs SWCB overlay analysis
+- writes every deliverable to `output/`
 
 ## Submission Checklist
 
-- Notebook named `Week10_ARIA_v70_陳冠嘉.ipynb`
-- Captain’s Log markdown cells included throughout the notebook
-- `.env` kept for reproducibility
-- Output files written to `HW10/output`
-- Task 1-4 deliverables completed
-- README updated with the actual Week10 results
-- requirements.txt updated for the notebook environment
+- `scripts/Week12_ARIA_v80_陳冠嘉.ipynb`
+- Captain's Log markdown before each code block
+- `README.md`
+- `requirements.txt`
+- `.env`
+- required output files:
+  - `kmeans_classification.png`
+  - `rf_classification.png`
+  - `confusion_matrix.png`
+  - `swcb_overlay.png`
+  - `class_area_stats.csv`
+
+## Notes
+
+- The workflow stays close to `Exercise/week12/Week12-Student.ipynb`.
+- The Taroko training ROIs were rebuilt for this homework study area rather than reused from the in-class exercise area.
+- The notebook is intentionally self-contained: all required logic is inside the `.ipynb`, and intermediate helper scripts were removed after final generation.

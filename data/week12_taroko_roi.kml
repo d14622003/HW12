@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Week12 Taroko ROI</name>
+    <Placemark>
+      <name>水體_1</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.70955576,24.20609860,0 121.74302904,24.20637849,0 121.74332994,24.17567690,0 121.70986466,24.17539741,0 121.70955576,24.20609860,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>水體_2</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.69420834,24.16623361,0 121.72963943,24.16653285,0 121.72994297,24.13583126,0 121.69452034,24.13553245,0 121.69420834,24.16623361,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>水體_3</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.75262798,24.23174307,0 121.78807798,24.23202946,0 121.78835137,24.20313345,0 121.75290937,24.20284745,0 121.75262798,24.23174307,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>森林_1</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.49657542,24.23304131,0 121.53596056,24.23342528,0 121.53627021,24.20633808,0 121.49689339,24.20595460,0 121.49657542,24.23304131,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>森林_2</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.46794370,24.15690463,0 121.49746456,24.15719825,0 121.49780232,24.12830545,0 121.46828809,24.12801223,0 121.46794370,24.15690463,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>森林_3</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.59118063,24.22672230,0 121.62662695,24.22704622,0 121.62685930,24.20537560,0 121.59141897,24.20505200,0 121.59118063,24.22672230,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>農地_1</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.61989620,24.12042746,0 121.63170194,24.12053368,0 121.63181714,24.10969820,0 121.62001240,24.10959203,0 121.61989620,24.12042746,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>農地_2</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.63175955,24.11511594,0 121.64356485,24.11522123,0 121.64367903,24.10438569,0 121.63187472,24.10428046,0 121.63175955,24.11511594,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>農地_3</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.64541833,24.12607422,0 121.65919244,24.12619578,0 121.65930536,24.11536019,0 121.64553241,24.11523869,0 121.64541833,24.12607422,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>裸地/崩塌_1</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.55206198,24.20287696,0 121.57962568,24.20313646,0 121.57976574,24.19049548,0 121.55220474,24.19023614,0 121.55206198,24.20287696,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>裸地/崩塌_2</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.57600885,24.17420605,0 121.59962983,24.17442483,0 121.59976772,24.16178369,0 121.57614907,24.16156505,0 121.57600885,24.17420605,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>裸地/崩塌_3</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.61099049,24.21606804,0 121.63461953,24.21628174,0 121.63473501,24.20544639,0 121.61110796,24.20523280,0 121.61099049,24.21606804,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>裸地/崩塌_4</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.62348343,24.15296920,0 121.65497355,24.15325005,0 121.65510587,24.14060859,0 121.62361884,24.14032790,0 121.62348343,24.15296920,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>建物_1</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.62759325,24.13675154,0 121.64038447,24.13686600,0 121.64048948,24.12693346,0 121.62769926,24.12681905,0 121.62759325,24.13675154,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>建物_2</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.64140657,24.13326293,0 121.65419751,24.13337621,0 121.65431089,24.12254065,0 121.64152103,24.12242742,0 121.64140657,24.13326293,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>建物_3</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>121.61294141,24.12668571,0 121.62474768,24.12679250,0 121.62484420,24.11776297,0 121.61303876,24.11765623,0 121.61294141,24.12668571,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

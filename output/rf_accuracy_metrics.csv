@@ -1,0 +1,12 @@
+﻿metric,value
+Selected scene ID,S2B_MSIL2A_20240802T022529_R046_T51QUG_20240805T144534
+Selected scene date,2024-08-02
+Search phase,"Phase 2: 5 months post-quake, CC < 30%"
+Scene cloud cover (%),20.889
+ROI cloud cover after SCL masking (%),5.011
+Test Accuracy,0.9821
+OOB Accuracy,0.9818
+Cohen's Kappa,0.97
+Macro F1,0.8202
+Weighted F1,0.9804
+Macro-Weighted F1 Gap,0.1602

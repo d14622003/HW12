@@ -1,0 +1,6 @@
+﻿class_id,class_name,class_name_zh,pixel_count,area_ha,percentage
+0,Water,水體,392326,15693.04,23.75
+1,Forest,森林,919506,36780.24,55.67
+2,Cropland,農地,77308,3092.32,4.68
+3,Bare/Landslide,裸地/崩塌,255174,10206.96,15.45
+4,Built-up,建物,4606,184.24,0.28

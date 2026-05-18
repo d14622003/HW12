@@ -1,0 +1,14 @@
+{
+  "selected_item_id":"S2B_MSIL2A_20240802T022529_R046_T51QUG_20240805T144534",
+  "selected_item_date":"2024-08-02",
+  "selected_item_cloud_cover":20.889,
+  "roi_cloud_pct_after_scl":5.011,
+  "test_accuracy":0.9821,
+  "oob_accuracy":0.9818,
+  "kappa":0.97,
+  "macro_f1":0.8202,
+  "weighted_f1":0.9804,
+  "swcb_recall":0.5793,
+  "swcb_precision":0.0075,
+  "swcb_iou":0.0075
+}

@@ -1,0 +1,6 @@
+﻿class_id,class_name,raw_pixels_in_roi,pixels_after_purity_filter
+0,Water,87882,77025
+1,Forest,70284,59268
+2,Cropland,8645,2426
+3,Bare/Landslide,36569,13577
+4,Built-up,10474,2490
